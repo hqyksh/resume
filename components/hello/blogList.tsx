@@ -74,10 +74,10 @@ export default function BlogList({dict}: {dict: Dictionary}) {
                 href={`/${lang}/blog/${blog.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block group"
+                className="block group w-full min-w-0 overflow-hidden"
               >
-                <div className="bg-gray-50/80 dark:bg-white/2 rounded-lg p-2 sm:p-3 hover:bg-gray-100 dark:hover:bg-white/5 transition-all duration-300 border border-gray-200 dark:border-white/10 hover:border-gray-300 dark:hover:border-white/20 flex items-center justify-center min-h-[45px] md:min-h-[55px]">
-                  <h3 className="text-md sm:text-lg text-gray-800 dark:text-gray-100 group-hover:text-blue-700 dark:group-hover:text-gray-400 transition-colors line-clamp-2 text-center px-2">
+                <div className="bg-gray-50/80 dark:bg-white/2 rounded-lg p-2 sm:p-3 hover:bg-gray-100 dark:hover:bg-white/5 transition-all duration-300 border border-gray-200 dark:border-white/10 hover:border-gray-300 dark:hover:border-white/20 flex items-center justify-center min-h-[45px] md:min-h-[55px] w-full min-w-0 overflow-hidden">
+                  <h3 className="w-full min-w-0 break-words text-md sm:text-lg text-gray-800 dark:text-gray-100 group-hover:text-blue-700 dark:group-hover:text-gray-400 transition-colors line-clamp-2 overflow-hidden text-center px-2">
                     {blog.post_title}
                   </h3>
                 </div>

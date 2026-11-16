@@ -1,5 +1,6 @@
 import React from 'react'
 import Hello from "@/components/hello/index";
+import heroWall from '@/components/hello/heroWall';
 import RecentProject from '@/components/hello/recentProject';
 import BlogList from '@/components/hello/blogList';
 import { Metadata } from 'next';
@@ -18,7 +19,7 @@ export default async function Home({params}: {
   
   return (
     <>
-      <Hello dict={dict}/>
+      <Hello dict={dict} wall={heroWall}/>
       <BlogList dict={dict}/>
       <RecentProject dict={dict}/>
     </>

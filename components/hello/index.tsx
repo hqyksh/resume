@@ -1,56 +1,48 @@
 'use client';
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { TypeAnimation } from 'react-type-animation';
 import Image from 'next/image';
-import { ArrowDownToLine  } from "lucide-react";
-import { useTheme } from 'next-themes';
-import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowDownToLine, Github } from "lucide-react";
 
 import { Dictionary } from '@/types';
+import type { WallColumnData } from './heroWall';
 
-export default function Hello({dict}: {dict: Dictionary}) {
-	const { resolvedTheme } = useTheme();
-	const [isDarkMode, setIsDarkMode] = useState(0);
-	const [, setTypingStatus] = useState('Initializing');
+// 总墙高固定 700px，所有列上下边界严格对齐
+const WALL_HEIGHT = 700;
+
+export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnData[]}) {
 	const content = dict.home;
-	const imgs = ["/bg2.jpg", "/bg3.jpg"]
-	const projectImgs = [1, 2, 3, 4];
-	const [bgIndex, setBgIndex] = useState(0);
-	const [imgIndex, setImgIndex] = useState(0);
-	// 背景是否已完成随机选择：挂载前保持透明，挂载后淡入，避免 SSR 固定首图造成的水合不一致与闪烁
-	const [bgReady, setBgReady] = useState(false);
-
-	useEffect(() => {
-		const isDarkMode = resolvedTheme === 'dark';
-		isDarkMode? setIsDarkMode(1): setIsDarkMode(0)
-	}, [resolvedTheme]);
-
-	useEffect(() => {
-		setBgIndex(Math.floor(Math.random() * imgs.length));
-		setBgReady(true);
-	}, []);
-
-	useEffect(() => {
-		const timer = setInterval(() => setImgIndex((prev) => (prev + 1) % projectImgs.length), 4000);
-		return () => clearInterval(timer);
-	}, []);
+	// 悬停时出现浮层并暂停滚动，移开恢复
+	const [hovering, setHovering] = useState(false);
 
 	return (
-		<div className='relative text-white min-h-3/4 bg-white dark:bg-transparent'>
-			<div className='relative z-10 mx-auto lg:w-4/5 max-w-625 sm:px-16 px-5 lg:px-0 flex flex-col xl:flex-row items-center gap-8'>
-				<div className='flex-2 xl:pb-16 pb-2'>
-					<div className="h-[100]">
-					<TypeAnimation key={isDarkMode} className={isDarkMode ? "text-white text-xl my-2 w-full pt-10" : "text-gray-800 lg:text-xl text-md my-2 w-full pt-10 min-h-17"}
+		<div className='relative isolate overflow-hidden bg-neutral-950'>
+			{/* 左侧文字阅读底板：多层渐变叠加，右缘柔和融入图片墙 */}
+			<div className='hero-copy-panel pointer-events-none absolute inset-y-0 left-0 z-0 hidden lg:block' />
+
+			{/* 文字区浮在背景之上；容器本身不拦截鼠标，便于桌面端悬停图片 */}
+			<div className='pointer-events-none relative z-10 mx-auto flex w-full max-w-[1680px] flex-col justify-center px-5 sm:px-10 lg:min-h-[700px] lg:px-16'>
+				{/* 小屏文字区使用单张背景图，项目墙继续展示在下方 */}
+				<div className='absolute inset-0 z-0 lg:hidden'>
+					<Image
+						src='/bg3.jpg'
+						alt=''
+						fill
+						priority
+						sizes='100vw'
+						className='object-cover object-center'
+					/>
+					<div className='absolute inset-0 bg-black/45' />
+					<div className='absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent' />
+				</div>
+				<div className='pointer-events-auto relative z-10 max-w-[620px] pt-12 pb-10 sm:pt-16 sm:pb-14 lg:py-20'>
+					<TypeAnimation className="text-white/70 text-lg lg:text-xl my-2 w-full pt-2 min-h-17"
 						sequence={[
 							content.intro.startDelay,
-							() => { setTypingStatus('typing') },
 							content.intro.start,
-							() => { setTypingStatus('typed') },
 							content.intro.deleteDelay,
-							() => { setTypingStatus('deleting') },
 							content.intro.end,
-							() => { setTypingStatus('deleted') },
 							content.intro.restartDelay,
 						]}
 						speed={content.intro.speed}
@@ -58,16 +50,15 @@ export default function Hello({dict}: {dict: Dictionary}) {
 						wrapper={content.intro.wrapper}
 						repeat={Infinity}
 					/>
-					</div>
 
-					<section className='text-gray-800 dark:text-white'>
-						<h1 className="lg:text-5xl text-4xl mt-6 logo-name font-light">
+					<section className='text-white'>
+						<h1 className="text-4xl sm:text-5xl lg:text-6xl mt-6 logo-name font-light leading-[1.05]">
 							{content.header.name}
 						</h1>
-						<h1 className="lg:text-4xl text-xl my-5 font-thin">
+						<h1 className="text-xl lg:text-4xl my-5 font-thin text-white/90">
 							{content.header.usp}
 						</h1>
-						<p className="lg:text-xl text-md leading-8">
+						<p className="text-base lg:text-xl leading-8 text-white/70">
 							{content.paragraph}
 						</p>
 					</section>
@@ -87,47 +78,76 @@ export default function Hello({dict}: {dict: Dictionary}) {
 						</a>
 					</section>
 				</div>
-				<div className="flex-3 w-full flex flex-col items-center justify-center">
-					<div className="group relative w-full aspect-[16/7] xl:aspect-[16/10] overflow-hidden mt-6 mb-3">
-						<AnimatePresence initial={false}>
-							<motion.div
-								key={imgIndex}
-								initial={{ opacity: 0, scale: 1.05 }}
-								animate={{ opacity: 1, scale: 1 }}
-								exit={{ opacity: 0 }}
-								transition={{ duration: 0.6, ease: 'easeInOut' }}
-								className="absolute xl:inset-0"
-							>
-								<motion.div
-									whileHover={{ scale: 0.95 }}
-									transition={{ duration: 0.4, ease: 'easeInOut' }}
-									className="w-full h-full"
-								>
-									<Image
-										width={1920}
-										height={868}
-										alt="project screenshot"
-										src={`/project/${projectImgs[imgIndex]}.jpg`}
-										className="w-full h-full object-contain xl:object-cover transition-all duration-500 group-hover:object-contain"
-										quality={80}
-									/>
-								</motion.div>
-							</motion.div>
-						</AnimatePresence>
-					</div>
-					<div className="flex justify-center gap-2 mt-2 mb-5">
-						{projectImgs.map((n, i) => (
-							<button
-								key={n}
-								aria-label={`project ${n}`}
-								onClick={() => setImgIndex(i)}
-								className={`h-2 w-8 cursor-pointer ring-1 ring-black/30 transition-all duration-300 ${i === imgIndex ? 'bg-blue-600 ring-blue-600' : 'bg-white hover:bg-gray-200'}`}
-							/>
-						))}
-					</div>
-				</div>
 			</div>
-			<Image src={imgs[bgIndex]} width={1280} height={850} alt='' className={`absolute w-full h-full left-0 top-0 pointer-events-none transition-opacity duration-700 ${bgReady ? 'opacity-16' : 'opacity-0'}`} loading="lazy" quality={60} />
+
+			{/* 小屏在文字下方保留项目滚动条带，桌面端铺满整个 hero 作为底图 */}
+			<div className='relative z-0 h-[260px] overflow-hidden sm:h-[320px] lg:absolute lg:inset-0 lg:-z-10 lg:h-full'>
+				<div className={`hero-wall-track flex h-full w-max ${hovering ? 'hero-wall-paused' : ''}`}>
+					{[0, 1].map((copy) => (
+						<div key={copy} className='flex h-full' aria-hidden={copy === 1}>
+							{wall.map((column, columnIndex) => (
+								<div
+									key={columnIndex}
+									className='mr-2.5 flex h-full flex-row gap-2.5 lg:flex-col'
+									style={{ '--col-w': `${column.width}px` } as React.CSSProperties}
+								>
+									{column.tiles.map((tile) => {
+										const hasGithub = Boolean(tile.github);
+										const githubLabel = tile.github?.replace(/^https?:\/\//, '');
+
+										return (
+											<div
+												key={tile.src}
+												className='group relative shrink-0 h-[260px] sm:h-[320px] lg:h-[var(--tile-h)] lg:w-[var(--col-w)]'
+												style={
+													{
+														aspectRatio: String(tile.ratio),
+														'--tile-h': `${tile.spanH}px`,
+													} as React.CSSProperties
+												}
+												onMouseEnter={() => hasGithub && setHovering(true)}
+												onMouseLeave={() => setHovering(false)}
+											>
+												<Image
+													src={tile.src}
+													alt={tile.title}
+													fill
+													unoptimized
+													loading='eager'
+													className='object-contain'
+												/>
+												{hasGithub && (
+													<div className='pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-3 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100'>
+														<div className='pointer-events-auto w-full max-w-[320px] translate-y-1 rounded-md bg-white p-4 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)] transition-transform duration-200 ease-out group-hover:translate-y-0'>
+															<p className='text-sm font-semibold leading-5 text-neutral-900'>{tile.title}</p>
+															{tile.description && (
+																<p className='mt-1.5 line-clamp-2 text-xs leading-5 text-neutral-700'>
+																	{tile.description}
+																</p>
+															)}
+															<a
+																href={tile.github}
+																target='_blank'
+																rel='noreferrer'
+																className='mt-2.5 inline-flex items-center gap-1.5 text-xs text-blue-700 transition-colors hover:text-blue-600'
+															>
+																<Github size={13} />
+																{githubLabel}
+															</a>
+														</div>
+													</div>
+												)}
+											</div>
+										);
+									})}
+								</div>
+							))}
+						</div>
+					))}
+				</div>
+				{/* 桌面端上下边缘遮罩：让图片与导航、下方内容自然衔接 */}
+				<div className='hero-wall-scrim pointer-events-none absolute inset-0 hidden lg:block' />
+			</div>
 		</div>
 	)
 }
