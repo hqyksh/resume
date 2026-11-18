@@ -39,10 +39,23 @@
   }
 }
 
-/* 左侧文字底板：多层渐变叠加，左缘足够深保证可读，右缘柔和消失，避免生硬竖线 */
+/* 左侧文字底板：浅色主题下从 bg-gray-200 向右柔和过渡到透明 */
 .hero-copy-panel {
   /* 窄屏时收窄，避免底板把整面墙都盖住 */
   width: clamp(880px, 70vw, 1000px);
+  background-image: linear-gradient(
+    to right,
+    rgb(229 231 235) 0%,
+    rgb(229 231 235 / 0.96) 30%,
+    rgb(229 231 235 / 0.88) 50%,
+    rgb(229 231 235 / 0.62) 70%,
+    rgb(229 231 235 / 0.3) 85%,
+    rgb(229 231 235 / 0) 100%
+  );
+}
+
+/* 深色主题下沿用深色渐变，保证白色文字可读 */
+.dark .hero-copy-panel {
   background-image:
     radial-gradient(
       115% 90% at 0% 50%,
@@ -64,6 +77,16 @@
 
 /* 图片墙上下边缘遮罩：让图片与导航、下方内容自然衔接 */
 .hero-wall-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgb(229 231 235 / 0.9) 0%,
+    rgb(229 231 235 / 0) 18%,
+    rgb(229 231 235 / 0) 72%,
+    rgb(229 231 235 / 0.8) 100%
+  );
+}
+
+.dark .hero-wall-scrim {
   background: linear-gradient(
     to bottom,
     rgb(10 10 10 / 0.7) 0%,

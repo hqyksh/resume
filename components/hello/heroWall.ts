@@ -5,10 +5,10 @@ import projectData from '@/content/project.json';
 
 /**
  * 首页 hero 图片墙布局数据。
- * 总墙高固定 700px，所有列上下边界严格对齐，但列内 tiles 数量不固定：
- * - 竖图 1 张占满整列（700px）
+ * 总墙高固定 644px（较原 700px 降低 8%），所有列上下边界严格对齐，但列内 tiles 数量不固定：
+ * - 竖图 1 张占满整列（644px）
  * - 横图列可叠 2 张或 3 张，每张高度根据总数自动均分（扣除缝隙）
- * 2 张横图时每张 ≈ 345px，3 张时每张 ≈ 226.67px，形成疏密节奏。
+ * 2 张横图时每张 ≈ 317px，3 张时每张 ≈ 208px，形成疏密节奏。
  */
 
 export type WallTileData = {
@@ -20,6 +20,7 @@ export type WallTileData = {
   title: string;
   description?: string;
   github?: string;
+  online?: string;
 };
 
 export type WallColumnData = {
@@ -32,12 +33,13 @@ type Project = {
   title: string;
   description?: string;
   github?: string;
+  online?: string;
   images?: string[];
 };
 
 const GAP = 10;
 /** 所有列统一总高度（px） */
-const WALL_HEIGHT = 700;
+const WALL_HEIGHT = 644;
 
 /** 宽高比小于该值视为竖图 */
 const PORTRAIT_MAX_RATIO = 1.2;
@@ -115,6 +117,7 @@ function buildWall(): WallColumnData[] {
         title: project.title,
         description: project.description || undefined,
         github: project.github || undefined,
+        online: project.online || undefined,
       });
     }
 
@@ -138,6 +141,7 @@ function buildWall(): WallColumnData[] {
             title: project.title,
             description: project.description || undefined,
             github: project.github || undefined,
+            online: project.online || undefined,
           })),
         });
         wideCounter += 1;

@@ -27,6 +27,7 @@
     "title1": "历史博客",
     "subTitle1": "使用supabase存储数据。",
     "project": "最近项目",
+		"online": "在线预览",
 		"descriptionTitle": "可视化低代码开发平台",
     "programmingTitle": "编程语言",
     "frameworkTitle": "库",
@@ -44,6 +45,8 @@
   "project": {
     "subTitle": "做过前端/全栈项目。包括企业管理系统，H5， web，小程序，低代码开发平台，开发框架等。",
     "job": "功能",
+    "online": "在线预览",
+    "github": "GitHub",
     "result": "项目业绩",
     "skill": "技能与工具"
   },

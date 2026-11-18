@@ -7,6 +7,7 @@ import Slide from './slide';
 import LocaleLink from '@/components/LocaleLink';
 import Image from 'next/image';
 import { Card, CardContent } from "@/components/ui/card";
+import { Globe, Github } from "lucide-react";
 import { getDictionary } from '@/dictionaries';
 
 export const metadata: Metadata = {
@@ -124,6 +125,34 @@ const ProjectPage = async ({
                     <p className="text-sm text-muted-foreground leading-relaxed word-break wrap-break-word">
                       {item.description}
                     </p>
+                  ) : null}
+
+                  {/* 在线预览 / GitHub */}
+                  {item.online || item.github ? (
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                      {item.online ? (
+                        <a
+                          href={item.online}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-sky-600 hover:text-sky-500 hover:underline dark:text-sky-400"
+                        >
+                          <Globe size={13} />
+                          {content.online}
+                        </a>
+                      ) : null}
+                      {item.github ? (
+                        <a
+                          href={item.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-sky-600 hover:text-sky-500 hover:underline dark:text-sky-400"
+                        >
+                          <Github size={13} />
+                          {content.github}
+                        </a>
+                      ) : null}
+                    </div>
                   ) : null}
 
                   {/* 职责 */}

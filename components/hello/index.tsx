@@ -3,13 +3,13 @@
 import React, { useState } from 'react'
 import { TypeAnimation } from 'react-type-animation';
 import Image from 'next/image';
-import { ArrowDownToLine, Github } from "lucide-react";
+import { ArrowDownToLine, Github, Globe } from "lucide-react";
 
 import { Dictionary } from '@/types';
 import type { WallColumnData } from './heroWall';
 
-// 总墙高固定 700px，所有列上下边界严格对齐
-const WALL_HEIGHT = 700;
+// 总墙高固定 644px（较原 700px 降低 8%），所有列上下边界严格对齐
+const WALL_HEIGHT = 644;
 
 export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnData[]}) {
 	const content = dict.home;
@@ -17,12 +17,12 @@ export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnD
 	const [hovering, setHovering] = useState(false);
 
 	return (
-		<div className='relative isolate overflow-hidden bg-neutral-950'>
+		<div className='relative isolate overflow-hidden bg-gray-200 dark:bg-neutral-950'>
 			{/* 左侧文字阅读底板：多层渐变叠加，右缘柔和融入图片墙 */}
 			<div className='hero-copy-panel pointer-events-none absolute inset-y-0 left-0 z-0 hidden lg:block' />
 
 			{/* 文字区浮在背景之上；容器本身不拦截鼠标，便于桌面端悬停图片 */}
-			<div className='pointer-events-none relative z-10 mx-auto flex w-full max-w-[1680px] flex-col justify-center px-5 sm:px-10 lg:min-h-[700px] lg:px-16'>
+			<div className='pointer-events-none relative z-10 mx-auto flex w-full max-w-[1680px] flex-col justify-center px-5 sm:px-10 lg:min-h-[644px] lg:px-16'>
 				{/* 小屏文字区使用单张背景图，项目墙继续展示在下方 */}
 				<div className='absolute inset-0 z-0 lg:hidden'>
 					<Image
@@ -33,11 +33,11 @@ export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnD
 						sizes='100vw'
 						className='object-cover object-center'
 					/>
-					<div className='absolute inset-0 bg-black/45' />
-					<div className='absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent' />
+					<div className='absolute inset-0 bg-gray-200/80 dark:bg-black/45' />
+					<div className='absolute inset-0 bg-gradient-to-r from-gray-200 via-gray-200/70 to-transparent dark:from-black/55 dark:via-black/20' />
 				</div>
 				<div className='pointer-events-auto relative z-10 max-w-[620px] pt-12 pb-10 sm:pt-16 sm:pb-14 lg:py-20'>
-					<TypeAnimation className="text-white/70 text-lg lg:text-xl my-2 w-full pt-2 min-h-17"
+					<TypeAnimation className="text-black/70 dark:text-white/70 text-lg lg:text-xl my-2 w-full pt-2 min-h-17"
 						sequence={[
 							content.intro.startDelay,
 							content.intro.start,
@@ -51,14 +51,14 @@ export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnD
 						repeat={Infinity}
 					/>
 
-					<section className='text-white'>
+					<section className='text-black dark:text-white'>
 						<h1 className="text-4xl sm:text-5xl lg:text-6xl mt-6 logo-name font-light leading-[1.05]">
 							{content.header.name}
 						</h1>
-						<h1 className="text-xl lg:text-4xl my-5 font-thin text-white/90">
+						<h1 className="text-xl lg:text-4xl my-5 font-thin text-black/80 dark:text-white/90">
 							{content.header.usp}
 						</h1>
-						<p className="text-base lg:text-xl leading-8 text-white/70">
+						<p className="text-base lg:text-xl leading-8 text-black/70 dark:text-white/70">
 							{content.paragraph}
 						</p>
 					</section>
@@ -93,6 +93,8 @@ export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnD
 								>
 									{column.tiles.map((tile) => {
 										const hasGithub = Boolean(tile.github);
+										const hasOnline = Boolean(tile.online);
+										const hasLink = hasGithub || hasOnline;
 										const githubLabel = tile.github?.replace(/^https?:\/\//, '');
 
 										return (
@@ -105,7 +107,7 @@ export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnD
 														'--tile-h': `${tile.spanH}px`,
 													} as React.CSSProperties
 												}
-												onMouseEnter={() => hasGithub && setHovering(true)}
+												onMouseEnter={() => hasLink && setHovering(true)}
 												onMouseLeave={() => setHovering(false)}
 											>
 												<Image
@@ -116,7 +118,7 @@ export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnD
 													loading='eager'
 													className='object-contain'
 												/>
-												{hasGithub && (
+												{hasLink && (
 													<div className='pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-3 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100'>
 														<div className='pointer-events-auto w-full max-w-[320px] translate-y-1 rounded-md bg-white p-4 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)] transition-transform duration-200 ease-out group-hover:translate-y-0'>
 															<p className='text-sm font-semibold leading-5 text-neutral-900'>{tile.title}</p>
@@ -125,15 +127,28 @@ export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnD
 																	{tile.description}
 																</p>
 															)}
-															<a
-																href={tile.github}
-																target='_blank'
-																rel='noreferrer'
-																className='mt-2.5 inline-flex items-center gap-1.5 text-xs text-blue-700 transition-colors hover:text-blue-600'
-															>
-																<Github size={13} />
-																{githubLabel}
-															</a>
+															{hasOnline && (
+																<a
+																	href={tile.online}
+																	target='_blank'
+																	rel='noreferrer'
+																	className='mt-2.5 inline-flex items-center gap-1.5 text-xs text-blue-700 transition-colors hover:text-blue-600'
+																>
+																	<Globe size={13} />
+																	{dict.home.online}
+																</a>
+															)}
+															{hasGithub && (
+																<a
+																	href={tile.github}
+																	target='_blank'
+																	rel='noreferrer'
+																	className='mt-2.5 flex w-fit items-center gap-1.5 text-xs text-blue-700 transition-colors hover:text-blue-600'
+																>
+																	<Github size={13} />
+																	{githubLabel}
+																</a>
+															)}
 														</div>
 													</div>
 												)}

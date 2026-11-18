@@ -27,6 +27,7 @@
     "title1": "Historical blog",
     "subTitle1": "Using Supabase for data storage.",
     "project": "Recently Project",
+		"online": "Live Demo",
 		"descriptionTitle": "Visual Low-Code Site Builder",
     "programmingTitle": "Programming Languages",
     "frameworkTitle": "Libraries",
@@ -44,6 +45,8 @@
   "project": {
     "subTitle": "Project types include business management systems, h5, web, wechat mini programs, low-code site builder.",
     "job": "Features",
+    "online": "Live Demo",
+    "github": "GitHub",
     "result": "Achievements",
     "skill": "Tools"
   },
