@@ -5,10 +5,12 @@ import projectData from '@/content/project.json';
 
 /**
  * 首页 hero 图片墙布局数据。
- * 总墙高固定 644px（较原 700px 降低 8%），所有列上下边界严格对齐，但列内 tiles 数量不固定：
- * - 竖图 1 张占满整列（644px）
- * - 横图列可叠 2 张或 3 张，每张高度根据总数自动均分（扣除缝隙）
- * 2 张横图时每张 ≈ 317px，3 张时每张 ≈ 208px，形成疏密节奏。
+ *
+ * 不再是「每列等高 + 列内均分」的规整网格，而是错落的瀑布墙：
+ * - 列宽由首图宽高比推出（约 150–430px），列内所有图保持同一宽度；
+ * - 列内放 2–4 张图，每张高度随原图比例自然变化（约 110–360px），不再出现整列高的超大图；
+ * - 每列总高略大于可见墙高，并按不同比例上下裁切，列与列之间顶部/底部自然错开；
+ * - 全墙共用同一间距与上下渐变遮罩，整体仍是一块完整的图墙。
  */
 
 export type WallTileData = {
@@ -26,6 +28,8 @@ export type WallTileData = {
 export type WallColumnData = {
   /** 桌面端列宽（px） */
   width: number;
+  /** 该列相对墙体顶部的垂直偏移（px），负值表示向上溢出、由外层裁切 */
+  offset: number;
   tiles: WallTileData[];
 };
 
@@ -38,19 +42,41 @@ type Project = {
 };
 
 const GAP = 10;
-/** 所有列统一总高度（px） */
+/** 桌面端可见墙高（px） */
 const WALL_HEIGHT = 644;
+/** 每列都略高于可见区域，上下裁切后不会露缝 */
+const MIN_COLUMN_H = WALL_HEIGHT + 80;
+const MAX_COLUMN_H = 900;
 
-/** 宽高比小于该值视为竖图 */
-const PORTRAIT_MAX_RATIO = 1.2;
-/** 同列横图的宽高比允许偏差 */
-const RATIO_TOLERANCE = 0.15;
-const MAX_TALL_COLUMNS = 4;
-const MAX_WIDE_COLUMNS = 4;
+const MIN_TILE_H = 110;
+const MAX_TILE_H = 370;
+const MIN_TILE_W = 150;
+const MAX_TILE_W = 430;
 
-/** 根据列内 tile 数量，计算每张 tile 的实际高度（总高扣除缝隙后均分） */
-function tileHeightFor(count: number): number {
-  return (WALL_HEIGHT - (count - 1) * GAP) / count;
+const MAX_COLUMNS = 13;
+
+/** 列宽节奏：宽窄穿插，再叠加随机抖动，避免出现固定模板 */
+const WIDTH_RHYTHM = [320, 190, 400, 240, 170, 360, 210, 430, 280, 160, 340, 220, 380];
+
+/** 固定种子的伪随机数，保证服务端多次渲染与两份循环副本布局完全一致 */
+function createRandom(seed: number) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffle<T>(items: T[], random: () => number): T[] {
+  const result = items.slice();
+  for (let i = result.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
 }
 
 function readImageRatio(src: string): number | null {
@@ -89,78 +115,72 @@ function readImageRatio(src: string): number | null {
 }
 
 function buildWall(): WallColumnData[] {
-  const tallItems: WallTileData[] = [];
-  const wideColumns: WallColumnData[] = [];
-  const used = new Set<string>();
-  /** 横图列交替使用 2 张 / 3 张，打破规律 */
-  let wideCounter = 0;
+  const random = createRandom(20261126);
+  const seen = new Set<string>();
+  const pool: { src: string; ratio: number; project: Project }[] = [];
 
   for (const project of projectData as Project[]) {
-    const portraits: { src: string; ratio: number }[] = [];
-    const landscapes: { src: string; ratio: number }[] = [];
-
     for (const src of project.images ?? []) {
-      if (used.has(src)) continue;
+      if (seen.has(src)) continue;
       const ratio = readImageRatio(src);
       if (!ratio) continue;
-      (ratio < PORTRAIT_MAX_RATIO ? portraits : landscapes).push({ src, ratio });
-    }
-
-    // 每个项目最多贡献一张竖图（取最接近常见手机截图比例的一张）
-    if (portraits.length > 0) {
-      const pick = portraits.sort((a, b) => Math.abs(a.ratio - 0.56) - Math.abs(b.ratio - 0.56))[0];
-      used.add(pick.src);
-      tallItems.push({
-        src: pick.src,
-        ratio: pick.ratio,
-        spanH: WALL_HEIGHT,
-        title: project.title,
-        description: project.description || undefined,
-        github: project.github || undefined,
-        online: project.online || undefined,
-      });
-    }
-
-    // 横图列交替凑 2 张或 3 张，让列内疏密有致
-    const targetCount = wideCounter % 2 === 0 ? 3 : 2;
-    if (landscapes.length >= targetCount) {
-      const base = landscapes[0];
-      const group = landscapes
-        .filter((item) => Math.abs(item.ratio - base.ratio) / base.ratio <= RATIO_TOLERANCE)
-        .slice(0, targetCount);
-      if (group.length === targetCount) {
-        group.forEach((item) => used.add(item.src));
-        const avgRatio = group.reduce((sum, item) => sum + item.ratio, 0) / group.length;
-        const h = tileHeightFor(targetCount);
-        wideColumns.push({
-          width: Math.round(h * avgRatio),
-          tiles: group.map((item) => ({
-            src: item.src,
-            ratio: item.ratio,
-            spanH: h,
-            title: project.title,
-            description: project.description || undefined,
-            github: project.github || undefined,
-            online: project.online || undefined,
-          })),
-        });
-        wideCounter += 1;
-      }
+      seen.add(src);
+      pool.push({ src, ratio, project });
     }
   }
 
-  const tallColumns = tallItems.slice(0, MAX_TALL_COLUMNS).map<WallColumnData>((tile) => ({
-    width: Math.round(WALL_HEIGHT * tile.ratio),
-    tiles: [tile],
-  }));
-  const wide = wideColumns.slice(0, MAX_WIDE_COLUMNS);
-
-  // 竖图列与横图列交替，保持疏密节奏
+  // 打散顺序，避免同一项目的截图扎堆
+  const shuffled = shuffle(pool, random);
+  const used = new Set<string>();
   const columns: WallColumnData[] = [];
-  const maxLength = Math.max(tallColumns.length, wide.length);
-  for (let i = 0; i < maxLength; i += 1) {
-    if (tallColumns[i]) columns.push(tallColumns[i]);
-    if (wide[i]) columns.push(wide[i]);
+
+  for (let columnIndex = 0; columnIndex < MAX_COLUMNS; columnIndex += 1) {
+    // 先定列宽（在节奏基础上做小幅抖动），再从图池里挑高度合适的图填满这一列
+    const rhythm = WIDTH_RHYTHM[columnIndex % WIDTH_RHYTHM.length];
+    const width = Math.round(
+      Math.min(MAX_TILE_W, Math.max(MIN_TILE_W, rhythm + (random() - 0.5) * 40)),
+    );
+    const targetH = 700 + random() * 140;
+
+    const picked: typeof pool = [];
+    let totalH = 0;
+
+    for (const item of shuffled) {
+      if (picked.length >= 5) break;
+      if (used.has(item.src)) continue;
+
+      const h = Math.round(width / item.ratio);
+      if (h < MIN_TILE_H || h > MAX_TILE_H) continue;
+      if (totalH + GAP + h > MAX_COLUMN_H) continue;
+
+      totalH += (picked.length > 0 ? GAP : 0) + h;
+      picked.push(item);
+
+      if (picked.length >= 2 && totalH >= targetH) break;
+    }
+
+    // 太短或只凑到一张的列会露出空档，整列放弃
+    if (picked.length < 2 || totalH < MIN_COLUMN_H) continue;
+
+    picked.forEach((item) => used.add(item.src));
+
+    // 超出可见高度的部分按不同比例上下裁切，列与列自然错落
+    const overflow = Math.max(0, totalH - WALL_HEIGHT);
+    const offset = -Math.round(overflow * (0.2 + random() * 0.6));
+
+    columns.push({
+      width,
+      offset,
+      tiles: picked.map((item) => ({
+        src: item.src,
+        ratio: item.ratio,
+        spanH: Math.round(width / item.ratio),
+        title: item.project.title,
+        description: item.project.description || undefined,
+        github: item.project.github || undefined,
+        online: item.project.online || undefined,
+      })),
+    });
   }
 
   return columns;

@@ -1,30 +1,35 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 
+const IMAGES = ["/school/scnydx2.jpg", "/school/scnydx.jpg", "/school/scnydx1.png", "/school/scnydxlogo.png"];
+const DURATION = 5800;
+
 export const SchoolImage = () => {
-    const imgs = ["/school/scnydx2.jpg", "/school/scnydx.jpg", "/school/scnydx1.png", "/school/scnydxlogo.png"];
     const [num, setNum] = useState(0);
+    const progressRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const DURATION = 5800;
         let last = performance.now();
         let animationFrameId: number;
 
-        function tick() {
-            const now = performance.now();
+        function tick(now: number) {
             const elapsed = now - last;
-            const steps = Math.floor(elapsed / DURATION);
-            
-            if (steps > 0) {
-                setNum((prevNum) => (prevNum >= 3 ? 0 : prevNum + 1));
+
+            if (elapsed >= DURATION) {
+                setNum((prevNum) => (prevNum >= IMAGES.length - 1 ? 0 : prevNum + 1));
                 last = now;
             }
-            
+
+            // 进度条与图片切换共用同一计时，切图时归零
+            if (progressRef.current) {
+                progressRef.current.style.transform = `scaleX(${Math.min(elapsed / DURATION, 1)})`;
+            }
+
             animationFrameId = requestAnimationFrame(tick);
         }
-        
+
         animationFrameId = requestAnimationFrame(tick);
 
         // 清理函数
@@ -37,7 +42,7 @@ export const SchoolImage = () => {
 
     return (
         <div className="relative w-full aspect-[16/7] xl:aspect-[16/10]">
-            {imgs.map((src, i) => (
+            {IMAGES.map((src, i) => (
                 <Image
                     key={src}
                     src={src}
@@ -53,6 +58,15 @@ export const SchoolImage = () => {
                     priority={i === 0}
                 />
             ))}
+
+            {/* 紧贴图片底部的切换进度条 */}
+            <div className="absolute inset-x-0 bottom-0 z-10 h-1 bg-gray-200/30">
+                <div
+                    ref={progressRef}
+                    className="h-full w-full origin-left bg-gray-200"
+                    style={{ transform: 'scaleX(0)', willChange: 'transform' }}
+                />
+            </div>
         </div>
     );
 };

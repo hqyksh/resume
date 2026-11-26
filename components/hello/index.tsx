@@ -8,7 +8,7 @@ import { ArrowDownToLine, Github, Globe } from "lucide-react";
 import { Dictionary } from '@/types';
 import type { WallColumnData } from './heroWall';
 
-// 总墙高固定 644px（较原 700px 降低 8%），所有列上下边界严格对齐
+// 可见墙高 644px；各列内部高度由 heroWall 按原图比例生成，并做上下错落裁切
 const WALL_HEIGHT = 644;
 
 export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnData[]}) {
@@ -17,7 +17,7 @@ export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnD
 	const [hovering, setHovering] = useState(false);
 
 	return (
-		<div className='relative isolate overflow-hidden bg-gray-200 dark:bg-neutral-950'>
+		<div className='relative isolate overflow-hidden bg-gray-950'>
 			{/* 左侧文字阅读底板：多层渐变叠加，右缘柔和融入图片墙 */}
 			<div className='hero-copy-panel pointer-events-none absolute inset-y-0 left-0 z-0 hidden lg:block' />
 
@@ -82,14 +82,19 @@ export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnD
 
 			{/* 小屏在文字下方保留项目滚动条带，桌面端铺满整个 hero 作为底图 */}
 			<div className='relative z-0 h-[260px] overflow-hidden sm:h-[320px] lg:absolute lg:inset-0 lg:-z-10 lg:h-full'>
-				<div className={`hero-wall-track flex h-full w-max ${hovering ? 'hero-wall-paused' : ''}`}>
+				<div className={`hero-wall-track flex h-full w-max items-start ${hovering ? 'hero-wall-paused' : ''}`}>
 					{[0, 1].map((copy) => (
 						<div key={copy} className='flex h-full' aria-hidden={copy === 1}>
 							{wall.map((column, columnIndex) => (
 								<div
 									key={columnIndex}
-									className='mr-2.5 flex h-full flex-row gap-2.5 lg:flex-col'
-									style={{ '--col-w': `${column.width}px` } as React.CSSProperties}
+									className='mr-2.5 flex h-full flex-row gap-2.5 lg:mt-[var(--col-offset)] lg:h-auto lg:flex-col'
+									style={
+										{
+											'--col-w': `${column.width}px`,
+											'--col-offset': `${column.offset}px`,
+										} as React.CSSProperties
+									}
 								>
 									{column.tiles.map((tile) => {
 										const hasGithub = Boolean(tile.github);
@@ -120,10 +125,10 @@ export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnD
 												/>
 												{hasLink && (
 													<div className='pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-3 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100'>
-														<div className='pointer-events-auto w-full max-w-[320px] translate-y-1 rounded-md bg-white p-4 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)] transition-transform duration-200 ease-out group-hover:translate-y-0'>
-															<p className='text-sm font-semibold leading-5 text-neutral-900'>{tile.title}</p>
+														<div className='pointer-events-auto w-[300px] shrink-0 translate-y-1 rounded-md bg-white p-4 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)] transition-transform duration-200 ease-out group-hover:translate-y-0'>
+															<p className='break-words text-sm font-semibold leading-5 text-neutral-900'>{tile.title}</p>
 															{tile.description && (
-																<p className='mt-1.5 line-clamp-2 text-xs leading-5 text-neutral-700'>
+																<p className='mt-1.5 line-clamp-2 break-words text-xs leading-5 text-neutral-700'>
 																	{tile.description}
 																</p>
 															)}
@@ -132,10 +137,10 @@ export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnD
 																	href={tile.online}
 																	target='_blank'
 																	rel='noreferrer'
-																	className='mt-2.5 inline-flex items-center gap-1.5 text-xs text-blue-700 transition-colors hover:text-blue-600'
+																	className='mt-2.5 inline-flex max-w-full items-center gap-1.5 break-words text-xs text-blue-700 transition-colors hover:text-blue-600'
 																>
-																	<Globe size={13} />
-																	{dict.home.online}
+																	<Globe size={13} className='shrink-0' />
+																	<span className='min-w-0'>{dict.home.online}</span>
 																</a>
 															)}
 															{hasGithub && (
@@ -143,10 +148,10 @@ export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnD
 																	href={tile.github}
 																	target='_blank'
 																	rel='noreferrer'
-																	className='mt-2.5 flex w-fit items-center gap-1.5 text-xs text-blue-700 transition-colors hover:text-blue-600'
+																	className='mt-2.5 flex w-full min-w-0 items-start gap-1.5 text-xs text-blue-700 transition-colors hover:text-blue-600'
 																>
-																	<Github size={13} />
-																	{githubLabel}
+																	<Github size={13} className='mt-0.5 shrink-0' />
+																	<span className='min-w-0 break-all'>{githubLabel}</span>
 																</a>
 															)}
 														</div>
@@ -160,8 +165,6 @@ export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnD
 						</div>
 					))}
 				</div>
-				{/* 桌面端上下边缘遮罩：让图片与导航、下方内容自然衔接 */}
-				<div className='hero-wall-scrim pointer-events-none absolute inset-0 hidden lg:block' />
 			</div>
 		</div>
 	)
