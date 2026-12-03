@@ -43,13 +43,13 @@ export default function FeaturedProject({ content, contentLang, index }: {
 
   return (
     <div
-      className="relative flex lg:rounded-2xl border border-gray-200 bg-gray-50/[0.8] dark:border-white/[0.1] dark:bg-white/[0.02] text-black dark:text-white pt-5 sm:px-10 px-5"
+      className="relative mb-5 flex flex-col rounded-xl border border-border bg-card p-6 text-card-foreground sm:p-8"
     >
-      <div className="flex flex-col gap-2 shrink pb-10">
+      <div className="flex flex-col gap-2 shrink">
         <div className=" gap-2 min-h-4/5">
           <div className="flex1">
             <div className="mt-2">
-              <div className="text-2xl mb-5">{programmingTitle}</div>
+              <div className="text-lg font-semibold tracking-tight mb-4">{programmingTitle}</div>
               <Badges
                 list={programming}
                 block="stack"
@@ -59,7 +59,7 @@ export default function FeaturedProject({ content, contentLang, index }: {
             </div>
 
             <div className="mt-8">
-              <div className="text-2xl mb-5">{frameworkTitle}</div>
+              <div className="text-lg font-semibold tracking-tight mb-4">{frameworkTitle}</div>
               <Badges
                 list={framework}
                 block="stack"
@@ -69,7 +69,7 @@ export default function FeaturedProject({ content, contentLang, index }: {
             </div>
 
             <div className="mt-8">
-              <div className="text-2xl mb-5">{toolsTitle}</div>
+              <div className="text-lg font-semibold tracking-tight mb-4">{toolsTitle}</div>
               <Badges
                 list={tools}
                 block="stack"

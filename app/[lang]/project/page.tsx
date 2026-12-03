@@ -1,5 +1,6 @@
 import React from 'react'
 import FramerWrapper from "@/components/animation/FramerWrapper";
+import Heading from "@/components/Heading";
 import project from '@/content/project.json';
 import experienceList from '@/content/experience.json';
 import { Metadata } from "next";
@@ -11,8 +12,8 @@ import { Globe, Github } from "lucide-react";
 import { getDictionary } from '@/dictionaries';
 
 export const metadata: Metadata = {
-  title: "project page",
-  description: 'This is a portfolio page about Ethen Zhou, contain experience blog project etc.'
+  title: "Projects | Evan Zhou",
+  description: 'Selected projects by Evan Zhou, from low-code platforms to full-stack web apps.'
 };
 
 // 通过 linkId 或 url(/experience/N) 在 experience.json 中查找对应公司的 logo
@@ -47,10 +48,11 @@ const ProjectPage = async ({
   const content = dict.project;
 
   return (
-    <div className="lg:w-2/3 px-5 lg:px-0 mx-auto mb-15 overflow-hidden">
-      <div className="flex flex-col gap-3 mb-10">
-        <FramerWrapper y={0} x={200} className="mt-8">
-          <p className="font-poppins text-lg w-full max-sm:text-base">
+    <div className="mx-auto mb-16 w-full max-w-5xl px-5 sm:px-8">
+      <Heading>{dict.navLink.find((l) => l.path === '/project')?.title}</Heading>
+      <div className="mb-10 mt-4 flex flex-col gap-3">
+        <FramerWrapper y={0} x={200}>
+          <p className="text-lg text-muted-foreground max-sm:text-base">
             {content.subTitle}
           </p>
         </FramerWrapper>

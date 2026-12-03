@@ -8,7 +8,7 @@ export default function FeaturedProjects({dict}: {dict: Dictionary}) {
   const contentLang = dict.home;
   
   return (
-    <div className="text-white lg:w-4/5 max-w-[2500px] sm:px-16 px-5 lg:px-0 mx-auto overflow-hidden mt-8 mb-8">
+    <section className="mx-auto mt-16 mb-20 w-full max-w-5xl px-5 sm:mt-24 sm:px-8">
       <SectionTitle
         title={contentLang.title}
         preTitle={contentLang.preTitle}
@@ -18,6 +18,6 @@ export default function FeaturedProjects({dict}: {dict: Dictionary}) {
       {content.map((data, index) => {
         return <FeaturedProject content={data} contentLang={contentLang} index={index} key={index} />;
       })}
-    </div>
+    </section>
   );
 }

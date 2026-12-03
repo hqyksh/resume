@@ -1,12 +1,13 @@
 import React, { Suspense } from "react";
 import FramerWrapper from "@/components/animation/FramerWrapper";
+import Heading from "@/components/Heading";
 import { ClientSearch } from "./client-search";
 import { Metadata } from "next";
 import { getDictionary } from "@/dictionaries";
 
 export const metadata: Metadata = {
-  title: "blog page",
-  description: 'This is a portfolio page about Evan Zhou, contain experience blog project etc.'
+  title: "Blog | Evan Zhou",
+  description: 'Notes on front-end engineering, Node.js and building products.'
 };
 
 const BlogPage = async ({
@@ -20,15 +21,14 @@ const BlogPage = async ({
   const content = dict.blog;
 
   return (
-    <div className='lg:w-2/3 px-5 lg:px-0 mx-auto mb-20 max-w-625'>
-      <div className="h-full w-full relative flex flex-col items-start gap-5 overflow-hidden">
-        <div className="flex flex-col gap-3">
-          <FramerWrapper y={0} x={200} className="mt-8">
-            <p className=" font-poppins text-lg w-full max-sm:text-base">
-             {content.subTitle}
-            </p>
-          </FramerWrapper>
-        </div>
+    <div className='mx-auto mb-20 w-full max-w-5xl px-5 sm:px-8'>
+      <Heading>{dict.navLink.find((l) => l.path === '/blog')?.title}</Heading>
+      <div className="mb-8 mt-4 flex flex-col gap-3">
+        <FramerWrapper y={0} x={200}>
+          <p className="text-lg text-muted-foreground max-sm:text-base">
+            {content.subTitle}
+          </p>
+        </FramerWrapper>
       </div>
 
       <Suspense>

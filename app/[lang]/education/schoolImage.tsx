@@ -41,7 +41,7 @@ export const SchoolImage = () => {
     }, []);
 
     return (
-        <div className="relative w-full aspect-[16/7] xl:aspect-[16/10]">
+        <div className="relative w-full overflow-hidden rounded-xl aspect-[16/7] xl:aspect-[16/10]">
             {IMAGES.map((src, i) => (
                 <Image
                     key={src}
@@ -59,11 +59,11 @@ export const SchoolImage = () => {
                 />
             ))}
 
-            {/* 紧贴图片底部的切换进度条 */}
-            <div className="absolute inset-x-0 bottom-0 z-10 h-1 bg-gray-200/30">
+            {/* 图片底部的细进度条：居中 28% 宽、距底部 10px */}
+            <div className="absolute bottom-[10px] left-[36%] z-10 h-1 w-[28%] overflow-hidden rounded-full bg-gray-200/30">
                 <div
                     ref={progressRef}
-                    className="h-full w-full origin-left bg-gray-200"
+                    className="h-full w-full origin-left rounded-full bg-gray-200"
                     style={{ transform: 'scaleX(0)', willChange: 'transform' }}
                 />
             </div>

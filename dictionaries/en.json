@@ -1,5 +1,6 @@
 {
   "home": {
+    "eyebrow": "Full-stack Engineer · Open to new opportunities",
     "header": {
       "name": "Evan Zhou",
       "usp": "Vue.js & Node.js Developer"
@@ -17,19 +18,22 @@
     "paragraph": "Proficient in React, JavaScript, HTML5, CSS3, Node.js, Sequelize, Express, and Next.js. Familiar in H5, Web, and enterprise management systems development.",
 
     "buttons": {
-      "primary": "Contact Me",
+      "primary": "Contact Me via Email",
       "secondary": "Download Resume"
     },
 
     "title": "Stack Used",
-    "preTitle": "Tools, Platform & Lanuage",
+    "preTitle": "Tools, Platforms & Languages",
     "subTitle": "Focused on user experience and dedicated to Node.js full-stack engineering.",
-    "title1": "Historical blog",
-    "subTitle1": "Using Supabase for data storage.",
-    "project": "Recently Project",
+    "title1": "From the Blog",
+    "subTitle1": "Notes, deep dives and things I run into while building.",
+    "project": "Recent Projects",
 		"online": "Live Demo",
+		"loading": "Loading…",
+		"empty": "No posts yet.",
+		"viewAll": "Read all posts",
 		"descriptionTitle": "Visual Low-Code Site Builder",
-    "programmingTitle": "Programming Languages",
+    "programmingTitle": "Languages",
     "frameworkTitle": "Libraries",
     "toolsTitle": "Tools"
   },
@@ -91,7 +95,7 @@
     }
   },
   "footer": {
-    "copyright": "All right reserved"
+    "copyright": "Evan Zhou. All rights reserved."
   },
   "navLink": [
     {

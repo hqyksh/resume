@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import Navbar from "@/components/navbar/Navbar";
 import Footer from "@/components/footer";
 import ModalWrapper from "@/components/modal-wrapper";
@@ -20,9 +20,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// 展示用衬线字体：仅用于站点名与 hero 主标题
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
 export const metadata: Metadata = {
-  title: "Evan Zhou - Full Stack Developer Portfolio",
-  description: "Personal portfolio showcasing projects, experience, and blog posts by Evan Zhou",
+  title: "Evan Zhou — Full-stack Engineer",
+  description: "Full-stack engineer working with React, Next.js and Node.js. Projects, writing and experience.",
 };
 
 export default async function RootLayout({
@@ -40,7 +47,7 @@ export default async function RootLayout({
   return (
     <html lang={lang} suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} antialiased`}
       >
         <ThemeProvider 
           attribute="class"

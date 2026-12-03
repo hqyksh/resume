@@ -1,14 +1,15 @@
 import React from 'react';
 import Image from 'next/image';
 import FramerWrapper from "@/components/animation/FramerWrapper";
+import Heading from "@/components/Heading";
 import { Metadata } from "next";
 import LocaleLink from '@/components/LocaleLink';
 import { getDictionary } from '@/dictionaries';
 import experienceList from '@/content/experience.json';
 
 export const metadata: Metadata = {
-  title: "project page",
-  description: 'This is a portfolio page about Evan Zhou, contain experience blog project etc.'
+  title: "Experience | Evan Zhou",
+  description: 'Professional experience of Evan Zhou across internet companies.'
 };
 
 const ExperiencePage = async ({
@@ -21,10 +22,11 @@ const ExperiencePage = async ({
   
     const content = dict.experience;
   return (
-    <div className='lg:w-2/3 px-5 lg:px-0 mx-auto mb-15'>
-      <div className="flex flex-col gap-3 mb-10">
-        <FramerWrapper y={0} x={200} className="mt-8">
-          <p className=" font-poppins text-lg w-full max-sm:text-base">
+    <div className='mx-auto mb-16 w-full max-w-5xl px-5 sm:px-8'>
+      <Heading>{dict.navLink.find((l) => l.path === '/experience')?.title}</Heading>
+      <div className="mb-10 mt-4 flex flex-col gap-3">
+        <FramerWrapper y={0} x={200}>
+          <p className="text-lg text-muted-foreground max-sm:text-base">
             {content.subTitle}
           </p>
         </FramerWrapper>
@@ -34,7 +36,7 @@ const ExperiencePage = async ({
       {
         experienceList.map((item, index) => {
            return <LocaleLink key={index} href={`/experience/${item.id}?modal=true`}>
-            <div className="card bg-card text-card-foreground border shadow-none hover:shadow-lg transition-all duration-300 h-[405px] mb-4 md:mb-0">
+            <div className="card bg-card text-card-foreground border shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md h-[405px] mb-4 md:mb-0">
               <figure className="relative h-[250px]">
                 <Image
                   fill

@@ -494,9 +494,9 @@
 		"zhize": "招商中心，设置中心，用户中心模块开发；",
 		"result": "",
 		"images": [
-			"/project/yk (3).jpg",
+			"/project/yk (5).jpg",
 			"/project/yk (4).jpg",
-			"/project/yk (5).jpg"
+			"/project/yk (3).jpg"
 		],
 		"stack": [
 			{
@@ -506,10 +506,6 @@
 			{
 				"icon": "/icons/LogosAntDesign.svg",
 				"name": "AntDesign"
-			},
-			{
-				"icon": "/icons/empty.svg",
-				"name": "redux-thunk"
 			}
 		],
 		"linkId": "ykyj"
@@ -522,7 +518,9 @@
 		"description": "该项目是帮助物业公司开展线上租房、售房业务的平台。可独立上架管理房源，属于独立主页，用户问答，聊天等。",
 		"zhize": "2个C端小程序开发：问答咨询模块，登录授权模块，广告模块等，小程序消息订阅，分享二维码功能等。房源信息，房间信息，访客信息，钥匙信息，发布信息等模块开发。",
 		"result": "",
-		"images": [],
+		"images": [
+			"/project/yk (2).jpg"
+		],
 		"stack": [
 			{
 				"icon": "/icons/vuejs-original.svg",
@@ -550,7 +548,9 @@
 		"description": "该项目是为看房钥匙等存储管理服务，具有物联网特点的快递柜项目。",
 		"zhize": "独立搭建项目并完成开发；扫码，取件，存件，转借，授权登录，分享授权开锁，存取记录等。",
 		"result": "",
-		"images": [],
+		"images": [
+			"/project/yk (1).jpg"
+		],
 		"stack": [
 			{
 				"icon": "/icons/vuejs-original.svg",

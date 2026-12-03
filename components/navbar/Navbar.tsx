@@ -31,11 +31,11 @@ const Navbar = ({dict}: {dict: Dictionary}) => {
   }, [])
 
   return (
-    <nav className="fixed mx-auto border-b dark:border-[#33353F] border-gray-200 top-0 left-0 right-0 bg-gray-100 dark:bg-[#121212] bg-opacity-100 z-20">
+    <nav className="fixed top-0 left-0 right-0 z-20 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="flex min-h-14 lg:min-h-[76px] flex-wrap items-center justify-between mx-auto px-8 pr-4 max-w-645">
         <LocaleLink
           href="/"
-          className="text-3xl dark:text-white text-gray-800 font-semibold logo-name"
+          className="font-display text-[1.65rem] font-medium leading-none tracking-[-0.02em] dark:text-white text-foreground logo-name"
         >
           Evan Zhou
         </LocaleLink>
@@ -57,6 +57,8 @@ const Navbar = ({dict}: {dict: Dictionary}) => {
                 <button
                   onClick={() => setNavbarOpen(true)}
                   className="flex items-center"
+                  aria-label="Open menu"
+                  aria-expanded={navbarOpen}
                 >
                   <Menu size={22}/>
                 </button>
@@ -64,6 +66,8 @@ const Navbar = ({dict}: {dict: Dictionary}) => {
                 <button
                   onClick={() => setNavbarOpen(false)}
                   className="flex items-center"
+                  aria-label="Close menu"
+                  aria-expanded={navbarOpen}
                 >
                   <X size={22}/>
                 </button>

@@ -165,13 +165,13 @@ export const ClientSearch = ({lang, dict}: {lang: string; dict: any}) => {
   }, [currentPage, inputValue, handleSearch, fetchBooks, page]);
 
   return (
-    <div className='mt-8 text-black dark:text-white'>
+    <div className='mt-8 text-foreground'>
       <div className="flex justify-end w-full gap-2 mb-8">
-        <Input type="text" placeholder="Search..." value={inputValue} onKeyDown={handleKeyDown} className="!ring-blue-500 w-[280px]" onChange={handleInputChange} />
-        <Button type="submit" variant="outline" className="cursor-pointer active:bg-gray-400" onClick={() => handleSearch(1)}>
+        <Input type="text" placeholder="Search..." value={inputValue} onKeyDown={handleKeyDown} className="w-[280px] rounded-full focus-visible:ring-brand" onChange={handleInputChange} />
+        <Button type="submit" variant="outline" className="cursor-pointer rounded-full" onClick={() => handleSearch(1)}>
           {dict?.buttons.search}
         </Button>
-        <Button className="cursor-pointer gap-1.5" onClick={() => setWriteOpen(true)}>
+        <Button className="cursor-pointer gap-1.5 rounded-full bg-brand text-brand-foreground hover:opacity-90" onClick={() => setWriteOpen(true)}>
           <PenSquare size={16} />
           {dict?.buttons.write}
         </Button>

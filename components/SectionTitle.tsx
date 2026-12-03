@@ -1,27 +1,21 @@
 
-
-// Section scss
-// import section from '../../styles/blocks/section.title.module.scss'
-
 /**
- * Section header component
- * 
- * @param {string} * strings for header
- * @returns 
+ * 区块标题：左对齐、品牌色小标题 + 收敛的字号阶梯，全站统一
  */
 export default function SectionTitle({ preTitle, title, subTitle }: {
   preTitle: string;
   title: string;
   subTitle: string;
 }) {
-	return (
-		<>
-		<div className="flex flex-col justify-center px-1 text-center mb-8 text-black dark:text-white">
-			<h4>{preTitle}</h4>
-			<h2 className="2xl:text-4xl text-2xl my-5">{title}</h2>
-			<p className="xl:text-xl text-md">{subTitle}</p>
-		</div>
-		</>
-	)
-
+  return (
+    <div className="mb-8 flex flex-col gap-2 text-left text-foreground">
+      {preTitle ? (
+        <p className="font-code text-xs uppercase tracking-[0.18em] text-brand">{preTitle}</p>
+      ) : null}
+      <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h2>
+      {subTitle ? (
+        <p className="max-w-[60ch] text-sm leading-6 text-muted-foreground sm:text-base">{subTitle}</p>
+      ) : null}
+    </div>
+  )
 }

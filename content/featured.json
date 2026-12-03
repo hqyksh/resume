@@ -29,7 +29,7 @@
 			},
 			{
 				"icon": "/icons/vuejs-original.svg",
-				"name": "Vue2"
+				"name": "Vue"
 			},
 			{
 				"icon": "/icons/LogosAntDesign.svg",
@@ -52,6 +52,10 @@
 				"name": "sequelize"
 			},
 			{
+				"icon": "/icons/prisma-original.svg",
+				"name": "prisma"
+			},
+			{
 				"icon": "/icons/bootstrap-original.svg",
 				"name": "bootstrap"
 			},
@@ -72,10 +76,6 @@
 				"name": "jQuery"
 			},
 			{
-				"icon": "/icons/backbonejs-original.svg",
-				"name": "BackBone.js"
-			},
-			{
 				"icon": "/icons/LogosHandlebars.svg",
 				"name": "Handlebars"
 			},
@@ -88,7 +88,7 @@
 				"name": "Zod"
 			},
 			{
-				"icon": "/icons/wordpress-original.svg",
+				"icon": "/icons/wordpress-plain.svg",
 				"name": "wordpress"
 			},
 			{
@@ -110,12 +110,12 @@
 				"name": "AWS"
 			},
 			{
-				"icon": "/icons/LogosVitejs.svg",
-				"name": "Vite"
-			},
-			{
 				"icon": "/icons/mysql-original.svg",
 				"name": "mysql"
+			},
+			{
+				"icon": "/icons/vercel-original.svg",
+				"name": "vercel"
 			},
 			{
 				"icon": "/icons/supabase-original.svg",
@@ -152,10 +152,6 @@
 			{
 				"icon": "/icons/LogosAdobeDreamweaver.svg",
 				"name": "Dreamweaver"
-			},
-			{
-				"icon": "/icons/cmstop.jpeg",
-				"name": "CmsTop"
 			},
 			{
 				"icon": "/icons/IETester.jpeg",

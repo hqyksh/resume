@@ -5,6 +5,7 @@ import { Dictionary } from '@/types';
 import { createClient } from "@/lib/supabase/client";
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useLang } from '@/hooks/useLang';
 
 interface BlogPost {
@@ -50,58 +51,59 @@ export default function BlogList({dict}: {dict: Dictionary}) {
   }, []);
 
   return (
-    <div className="text-white lg:w-4/5 max-w-[2500px] sm:px-16 px-5 lg:px-0 mx-auto overflow-hidden mt-8 mb-8">
+    <section className="mx-auto mt-16 mb-16 w-full max-w-5xl px-5 sm:mt-24 sm:px-8">
       <SectionTitle
         title={contentLang.title1}
         preTitle=""
         subTitle={contentLang.subTitle1}
       />
 
-      {/* Blog 列表 - 两行，每行 3 个 */}
-      <div className="bg-white/3 dark:bg-white/1 lg:rounded-2xl p-4 sm:p-6 md:p-8 border border-gray-200 dark:border-white/[0.1] mt-8">
-        {loading ? (
-          <div className="col-span-full text-center py-16">
-            <div className="flex justify-center items-center">
-              <span className="loading loading-spinner loading-md text-gray-800 dark:text-gray-200"></span>
-              <span className="ml-3 text-gray-800 dark:text-gray-200">加载中...</span>
-            </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {loading ? (
+        <div className="flex items-center gap-3 py-16 text-sm text-muted-foreground">
+          <span className="loading loading-spinner loading-sm"></span>
+          {contentLang.loading}
+        </div>
+      ) : (
+        <>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {books.map((blog) => (
-              <Link 
-                key={blog.id} 
+              <Link
+                key={blog.id}
                 href={`/${lang}/blog/${blog.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block group w-full min-w-0 overflow-hidden"
+                className="group block min-w-0"
               >
-                <div className="bg-gray-50/80 dark:bg-white/2 rounded-lg p-2 sm:p-3 hover:bg-gray-100 dark:hover:bg-white/5 transition-all duration-300 border border-gray-200 dark:border-white/10 hover:border-gray-300 dark:hover:border-white/20 flex items-center justify-center min-h-[45px] md:min-h-[55px] w-full min-w-0 overflow-hidden">
-                  <h3 className="w-full min-w-0 break-words text-md sm:text-lg text-gray-800 dark:text-gray-100 group-hover:text-blue-700 dark:group-hover:text-gray-400 transition-colors line-clamp-2 overflow-hidden text-center px-2">
+                <article className="flex h-full min-h-[108px] flex-col justify-between gap-3 rounded-xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
+                  <h3 className="line-clamp-2 break-words text-base font-medium leading-6 text-card-foreground transition-colors group-hover:text-brand">
                     {blog.post_title}
                   </h3>
-                </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-code text-xs text-muted-foreground">
+                      {blog.post_date && !Number.isNaN(new Date(blog.post_date).getTime())
+                        ? new Date(blog.post_date).toISOString().slice(0, 10)
+                        : ''}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-brand" />
+                  </div>
+                </article>
               </Link>
             ))}
           </div>
-        )}
 
-        {!loading && books.length === 0 && (
-          <div className="text-center py-8 text-gray-400">
-            暂无博客文章
-          </div>
-        )}
+          {books.length === 0 && (
+            <p className="py-8 text-sm text-muted-foreground">{contentLang.empty}</p>
+          )}
+        </>
+      )}
 
-        {/* 查看更多链接 */}
-        <div className="flex justify-center mt-8">
-          <Link 
-            href={`/${lang}/blog`}
-            className="text-blue-700 hover:text-blue-600 transition-colors duration-300 font-medium inline-flex items-center gap-2"
-          >
-            查看更多博客 →
-          </Link>
-        </div>
-      </div>
-    </div>
+      <Link
+        href={`/${lang}/blog`}
+        className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-opacity hover:opacity-80"
+      >
+        {contentLang.viewAll}
+        <ArrowRight className="h-4 w-4" />
+      </Link>
+    </section>
   );
 }

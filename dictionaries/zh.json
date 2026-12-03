@@ -1,5 +1,6 @@
 {
   "home": {
+    "eyebrow": "全栈工程师 · 开放新机会",
     "header": {
      "name": "Evan Zhou",
      "usp": "Vue.js & Node.js 全栈开发"
@@ -24,10 +25,13 @@
     "title": "技术栈",
     "preTitle": "技术工具与语言",
     "subTitle": "专注于体验，专注Node.js全栈工程。",
-    "title1": "历史博客",
-    "subTitle1": "使用supabase存储数据。",
+    "title1": "最新文章",
+    "subTitle1": "记录开发中的思考、踩坑与实战经验。",
     "project": "最近项目",
 		"online": "在线预览",
+		"loading": "加载中…",
+		"empty": "暂无文章",
+		"viewAll": "查看全部文章",
 		"descriptionTitle": "可视化低代码开发平台",
     "programmingTitle": "编程语言",
     "frameworkTitle": "库",
@@ -91,7 +95,7 @@
     }
   },
   "footer": {
-    "copyright": "保留所有权利"
+    "copyright": "Evan Zhou，保留所有权利。"
   },
   "navLink": [
     {

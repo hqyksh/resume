@@ -3,8 +3,10 @@
 import React, { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import rehypeHighlight from 'rehype-highlight';
 import DOMPurify from 'dompurify';
 import { createClient } from '@/lib/supabase/client';
+import { parsePostDate } from '@/lib/utils';
 
 type Post = {
   id: number;
@@ -14,7 +16,17 @@ type Post = {
   is_markdown?: boolean;
 };
 
-const BlogDetailClient = ({ id }: { id: string }) => {
+function formatDate(value: string, lang: string) {
+  const parsed = parsePostDate(value);
+  if (!parsed) return value;
+  return new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  }).format(parsed);
+}
+
+const BlogDetailClient = ({ id, lang }: { id: string; lang: string }) => {
   const [post, setPost] = useState<Post | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'notfound'>('loading');
 
@@ -61,16 +73,21 @@ const BlogDetailClient = ({ id }: { id: string }) => {
   }
 
   return (
-    <div className="container mx-auto py-8 lg:w-2/3 px-8 lg:px-0">
-      <div className="shadow-md rounded-lg border-t-2 border-gray-100 overflow-hidden text-black min-h-screen dark:bg-transparent dark:text-white dark:border-2 dark:border-white/[0.1]">
-        <div className="p-6">
+    <div className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
+      <article className="overflow-hidden rounded-lg text-black min-h-screen dark:bg-transparent dark:text-white dark:border-2 dark:border-white/[0.1]">
+        <div className="p-6 sm:p-8">
           <h1 className="text-3xl font-bold mb-4">{post.post_title}</h1>
-          <div className="text-gray-600 text-sm mb-4">
-            <span>{post.post_date}</span>
+          <div className="text-gray-600 text-sm mb-8 dark:text-gray-400">
+            <time dateTime={post.post_date}>{formatDate(post.post_date, lang)}</time>
           </div>
           {post.is_markdown ? (
             <div className="prose dark:prose-invert max-w-none min-h-[80vh]">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.post_content}</ReactMarkdown>
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                rehypePlugins={[[rehypeHighlight, { detect: true }]]}
+              >
+                {post.post_content}
+              </ReactMarkdown>
             </div>
           ) : (
             <div
@@ -79,7 +96,7 @@ const BlogDetailClient = ({ id }: { id: string }) => {
             />
           )}
         </div>
-      </div>
+      </article>
     </div>
   );
 };

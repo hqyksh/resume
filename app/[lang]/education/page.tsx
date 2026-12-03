@@ -1,13 +1,14 @@
 import React from "react";
 import Image from "next/image";
 import FramerWrapper from "@/components/animation/FramerWrapper";
+import Heading from "@/components/Heading";
 import { Metadata } from "next";
 import { getDictionary } from '@/dictionaries/index';
 import { SchoolImage } from "./schoolImage";
 
 export const metadata: Metadata = {
-  title: "education page",
-  description: 'This is a portfolio page about Evan Zhou, contain experience blog project etc.'
+  title: "Education | Evan Zhou",
+  description: 'Education background and certificates of Evan Zhou.'
 };
 
 const EducationPage = async ({
@@ -21,10 +22,11 @@ const EducationPage = async ({
   const content = dict.education;
 
   return (
-    <div className="lg:w-2/3 px-5 lg:px-0 mx-auto min-h-[calc(100vh-125px)]">
-      <div className="flex flex-col gap-3 mb-10">
-        <FramerWrapper y={0} x={200} className="mt-8">
-          <p className="font-poppins text-lg w-full max-sm:text-base flex items-center gap-2">
+    <div className="mx-auto min-h-[calc(100vh-125px)] w-full max-w-5xl px-5 sm:px-8">
+      <Heading>{dict.navLink.find((l) => l.path === '/education')?.title}</Heading>
+      <div className="mb-10 mt-4 flex flex-col gap-3">
+        <FramerWrapper y={0} x={200}>
+          <p className="flex items-center gap-2 text-lg text-muted-foreground max-sm:text-base">
             {/* <Image 
               src="/school/scnydxlogo.png" 
               alt="School Logo"

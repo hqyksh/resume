@@ -23,9 +23,9 @@ export async function generateMetadata({ params } : { params: Promise<{id: strin
   }
 }
 
-const ArticleDetail = async ({ params } : { params: Promise<{id: string}>}) => {
+const ArticleDetail = async ({ params } : { params: Promise<{lang: string; id: string}>}) => {
   const resolvedParams = await params;
-  return <div className="min-h-screen flex"><BlogDetailClient id={resolvedParams.id} /></div>;
+  return <div className="min-h-screen flex"><BlogDetailClient id={resolvedParams.id} lang={resolvedParams.lang} /></div>;
 };
 
 export default ArticleDetail;

@@ -64,7 +64,7 @@
     {
       "id": 2,
       "logo": "/company/8.jpeg",
-      "title": "优客逸家(成都)信息科技有限公司",
+      "title": "优客逸家信息科技有限公司",
       "job": "web前端工程师",
       "time": "2016/05",
       "industry": "互联网+住房租赁",
@@ -139,10 +139,6 @@
         "name": "html5"
       },
       {
-        "icon": "/icons/backbonejs-original.svg",
-        "name": "BackBone.js"
-      },
-      {
         "icon": "/icons/jenkins.jpeg",
         "name": "jenkins"
       },
@@ -166,7 +162,7 @@
     {
       "id": 4,
       "logo": "/company/6.jpeg",
-      "title": "成都索贝数码科技股份有限公司",
+      "title": "成都索贝数码科技有限公司",
       "job": "web前端开发",
       "time": "2012/08",
       "industry": "专业媒体技术解决方案",
@@ -174,10 +170,6 @@
       {
         "icon": "/icons/LogosJquery.svg",
         "name": "jQuery"
-      },
-      {
-        "icon": "/icons/cmstop.jpeg",
-        "name": "CmsTop"
       },
       {
         "icon": "/icons/IETester.jpeg",
@@ -220,7 +212,7 @@
     {
       "id": 6,
       "logo": "/icons/empty1.svg",
-      "title": "北京迅捷英翔网络科技有限公司",
+      "title": "北京迅捷英翔科技有限公司",
       "job": "网站美工",
       "time": "2010",
       "industry": "中国移动咪咕音乐增值电信服务",
