@@ -73,7 +73,7 @@ const WritePostModal = ({ open, dict, onClose, onSuccess }: {
     // 直接在浏览器端调用 Postgres 的 SECURITY DEFINER 函数：
     // 管理员码在数据库内校验，anon 角色只能 execute 这个函数，
     // 读不到 app_secrets，也不能直接写 wp_posts
-    const { error: rpcError } = await supabase.rpc('admin_create_post', {
+    const { data, error: rpcError } = await supabase.rpc('admin_create_post', {
       p_title: title.trim(),
       p_content: content,
       p_code: code,
@@ -89,6 +89,16 @@ const WritePostModal = ({ open, dict, onClose, onSuccess }: {
       setSaving(false);
       return;
     }
+
+    // 发布成功后增量同步到 Meilisearch；失败不阻塞发布流程，可用 npm run sync:meili 全量补偿
+    const createdId =
+      typeof data === 'number' ? data : Number((data as { id?: number } | null)?.id);
+    fetch('/api/search/sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Number.isInteger(createdId) && createdId > 0 ? { id: createdId } : {}),
+      keepalive: true,
+    }).catch((err) => console.error('search sync failed:', err));
 
     setSuccess(true);
     setTimeout(() => {
