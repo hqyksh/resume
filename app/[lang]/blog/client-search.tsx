@@ -13,10 +13,15 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
 import { PenSquare } from 'lucide-react';
+import DOMPurify from 'dompurify';
 import ProjectCards from "@/components/ProjectsCard";
 import { createClient } from "@/lib/supabase/client";
 import WritePostModal from './WritePostModal';
 const supabase = createClient();
+
+// Meilisearch 会以 <mark> 包裹命中词，其余内容一律转义，避免把索引里的 HTML 直接渲染出来
+const sanitizeHighlight = (html?: string) =>
+  DOMPurify.sanitize(html ?? '', { ALLOWED_TAGS: ['mark'], ALLOWED_ATTR: [] });
 
 export const ClientSearch = ({lang, dict}: {lang: string; dict: any}) => {
   const params = useSearchParams();
@@ -96,11 +101,12 @@ export const ClientSearch = ({lang, dict}: {lang: string; dict: any}) => {
       const res = await data.json();
 
       const res1 = res.hits.map((item: any) => ({
-        ...item._formatted,
-        post_content_preview: item._formatted?.post_content
+        ...item,
+        post_title: sanitizeHighlight(item._formatted?.post_title),
+        post_content_preview: sanitizeHighlight(item._formatted?.post_content),
       }));
 
-      setTotalPages(Math.ceil(res.estimatedTotalHits / itemsPerPage));
+      setTotalPages(Math.max(1, Math.ceil((res.estimatedTotalHits ?? 0) / itemsPerPage)));
       setBooks(res1);
     } catch (e: any) {
       if (e?.name !== 'AbortError') console.error(e);
