@@ -40,7 +40,7 @@ const ExperiencePage = async ({
               <figure className="relative h-[250px]">
                 <Image
                   fill
-                  className='object-bottom object-cover'
+                  className='object-center object-cover'
                   src={item.logo}
                   alt={item.title}
                   sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw" />

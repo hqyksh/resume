@@ -47,8 +47,8 @@ export const SchoolImage = () => {
                     key={src}
                     src={src}
                     alt="school view"
-                    width={800}
-                    height={500}
+                    fill
+                    sizes="(max-width: 1280px) 100vw, 50vw"
                     className={`
                         absolute inset-0 w-full h-full bg-[#fff]
                         transition-opacity duration-1000 ease-in-out

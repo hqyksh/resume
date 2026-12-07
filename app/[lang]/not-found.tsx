@@ -11,7 +11,7 @@ export default function NotFound() {
                     <p className="text-2xl md:text-3xl font-light leading-normal">Sorry we couldnt find this page. </p>
                     <p className="mb-8">But dont worry, you can find plenty of other things on our homepage.</p>
 
-                    <LocaleLink href="/" className="px-4 inline py-2 text-sm font-medium leading-5 shadow text-white transition-colors duration-150 border border-transparent rounded-lg focus:outline-none focus:shadow-outline-blue bg-blue-600 active:bg-blue-600 hover:bg-blue-700">Home Page</LocaleLink>
+                    <LocaleLink href="/" className="px-4 inline py-2 text-sm font-medium leading-5 shadow text-white transition-colors duration-150 border border-transparent rounded-lg focus:outline-none bg-brand hover:bg-brand-hover">Home Page</LocaleLink>
                 </div>
                 <div className="max-w-lg ml-20">
                     <Image width={516} height={200} alt="" src="/icons/empty1.svg" className="opacity-65" />

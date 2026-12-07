@@ -121,8 +121,8 @@ export default function Hello({dict, wall}: {dict: Dictionary; wall: WallColumnD
 													src={tile.src}
 													alt={tile.title}
 													fill
-													unoptimized
-													loading='eager'
+													priority={copy === 0 && columnIndex < 3}
+													sizes={`(max-width: 639px) ${Math.round(260 * tile.ratio)}px, (max-width: 1023px) ${Math.round(320 * tile.ratio)}px, ${Math.round(tile.spanH * tile.ratio)}px`}
 													className='object-contain'
 												/>
 												{hasLink && (

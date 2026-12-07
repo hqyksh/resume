@@ -58,7 +58,7 @@ export default function TopProgressBar() {
     <AnimatePresence>
       {loading && (
         <motion.div
-          className="fixed top-0 left-0 z-8888 h-px bg-blue-500"
+          className="fixed top-0 left-0 z-8888 h-px bg-brand"
           style={{ width: `${progress}%` }}
           initial={{ opacity: 1, width: "0%" }}
           animate={{ width: `${progress}%` }}

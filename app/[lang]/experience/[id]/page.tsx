@@ -91,8 +91,8 @@ export default function ProjectDetailPage() {
                       fill
                       className='object-contain object-center'
                       src={item}
-                      alt=""
-                      sizes="100vw"
+                      alt={`${p.title} - ${index + 1}`}
+                      sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 60vw, 66vw"
                     />
                   </div>
                 </CardContent>

@@ -107,7 +107,7 @@ const ProjectPage = async ({
                       <LocaleLink
                         href={item.url}
                         target='_blank'
-                        className="text-sky-600 dark:text-sky-400 font-medium hover:underline"
+                        className="text-brand font-medium hover:text-brand-hover hover:underline"
                       >
                         {item.company}
                       </LocaleLink>
@@ -137,7 +137,7 @@ const ProjectPage = async ({
                           href={item.online}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-sky-600 hover:text-sky-500 hover:underline dark:text-sky-400"
+                          className="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-brand hover:text-brand-hover hover:underline"
                         >
                           <Globe size={13} />
                           {content.online}
@@ -148,7 +148,7 @@ const ProjectPage = async ({
                           href={item.github}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-sky-600 hover:text-sky-500 hover:underline dark:text-sky-400"
+                          className="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-brand hover:text-brand-hover hover:underline"
                         >
                           <Github size={13} />
                           {content.github}
@@ -167,7 +167,7 @@ const ProjectPage = async ({
                         <ul className="space-y-1.5 text-sm text-muted-foreground">
                           {item.zhize.map((zz, i) => (
                             <li key={i} className="flex gap-2 leading-relaxed">
-                              <span className="text-sky-500 mt-1 flex-shrink-0">•</span>
+                              <span className="text-brand/70 mt-1 flex-shrink-0">•</span>
                               <span>{zz}</span>
                             </li>
                           ))}
@@ -180,8 +180,8 @@ const ProjectPage = async ({
 
                   {/* 成果 - 高亮显示 */}
                   {item.result.length ? (
-                    <div className="space-y-2 p-3 rounded-lg bg-sky-50 dark:bg-sky-950/30">
-                      <div className="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">
+                    <div className="space-y-2 p-3 rounded-lg bg-positive/10">
+                      <div className="text-xs font-semibold uppercase tracking-wider text-positive">
                         {content.result}
                       </div>
                       {Array.isArray(item.result) ? (

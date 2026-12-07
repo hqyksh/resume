@@ -134,7 +134,7 @@ const WritePostModal = ({ open, dict, onClose, onSuccess }: {
               placeholder={dict.postContentPlaceholder}
               rows={8}
               maxLength={200000}
-              className="w-full rounded-md border border-gray-300 dark:border-gray-700 bg-transparent px-3 py-2 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 resize-y min-h-36"
+              className="w-full rounded-md border border-gray-300 dark:border-gray-700 bg-transparent px-3 py-2 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand resize-y min-h-36"
             />
           </div>
 
@@ -150,8 +150,8 @@ const WritePostModal = ({ open, dict, onClose, onSuccess }: {
             />
           </div>
 
-          {error && <p className="text-sm text-red-500">{error}</p>}
-          {success && <p className="text-sm text-green-600 dark:text-green-400">{dict.success}</p>}
+          {error && <p className="text-sm text-destructive">{error}</p>}
+          {success && <p className="text-sm text-positive">{dict.success}</p>}
 
           <div className="flex justify-end gap-2 pt-1">
             <Button variant="outline" onClick={onClose} disabled={saving} className="cursor-pointer">

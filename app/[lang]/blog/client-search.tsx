@@ -209,7 +209,7 @@ export const ClientSearch = ({lang, dict}: {lang: string; dict: any}) => {
               <PaginationLink
                 onClick={() => handlePageChange(p)}
                 isActive={currentPage === p}
-                className={`cursor-pointer ${currentPage === p ? 'text-blue-700' : ''}`}
+                className={`cursor-pointer ${currentPage === p ? 'text-brand' : ''}`}
               >
                 {p}
               </PaginationLink>

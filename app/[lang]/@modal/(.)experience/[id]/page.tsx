@@ -62,13 +62,15 @@ export default function ProjectDetailPage () {
               <CarouselItem key={index}>
                 <Card>
                   <CardContent className="flex flex-col items-center justify-center p-0">
-                    <Image
-                      width={800}
-                      height={500}
-                      className='w-[100%] h-[180px] lg:h-[48vh] object-contain object-center'
-                      src={item}
-                      alt=""
+                    <div className="relative w-full h-[180px] lg:h-[48vh]">
+                      <Image
+                        fill
+                        className='object-contain object-center'
+                        src={item}
+                        alt={`${p.title} - ${index + 1}`}
+                        sizes="(max-width: 1024px) 92vw, (max-width: 1536px) 66vw, 40vw"
                       />
+                    </div>
                   </CardContent>
                 </Card>
               </CarouselItem>

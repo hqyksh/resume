@@ -16,7 +16,7 @@ export default function Resume({content}: {content: any}) {
           target="_blank"
           download
           style={{ maxWidth: "250px" }}
-          className="flex justify-center items-center mx-auto mb-5 cursor-pointer bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+          className="flex justify-center items-center mx-auto mb-5 cursor-pointer bg-brand hover:bg-brand-hover text-brand-foreground font-bold py-2 px-4 rounded"
         >
           <ArrowDownToLine />&nbsp;{content.buttons.secondary}
         </a>
@@ -32,7 +32,7 @@ export default function Resume({content}: {content: any}) {
           target="_blank"
           download
           style={{ maxWidth: "250px" }}
-          className="flex mx-auto justify-center items-center my-5 cursor-pointer bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+          className="flex mx-auto justify-center items-center my-5 cursor-pointer bg-brand hover:bg-brand-hover text-brand-foreground font-bold py-2 px-4 rounded"
         >
           <ArrowDownToLine />&nbsp;{content.buttons.secondary}
         </a>
