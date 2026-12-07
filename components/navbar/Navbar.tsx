@@ -31,7 +31,7 @@ const Navbar = ({dict}: {dict: Dictionary}) => {
   }, [])
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-20 border-b border-border bg-background/80 backdrop-blur-md">
+    <nav className="fixed top-0 left-0 right-0 z-20 border-b border-border bg-background">
       <div className="flex min-h-14 lg:min-h-[76px] flex-wrap items-center justify-between mx-auto px-8 pr-4 max-w-645">
         <LocaleLink
           href="/"
@@ -40,7 +40,7 @@ const Navbar = ({dict}: {dict: Dictionary}) => {
           Evan Zhou
         </LocaleLink>
         
-        <div className="menu hidden lg:block lg:w-auto" id="navbar">
+        <div className="hidden lg:block lg:w-auto" id="navbar">
           <ul className="flex p-4 lg:p-0 lg:flex-row mt-0">
             {navLinks.map((link, index) => (
               <li key={index}>

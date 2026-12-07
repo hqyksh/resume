@@ -56,16 +56,6 @@
   }
 }
 
-.name_underline::after{
-  content: "";
-  display: block;
-  width: 4rem;
-  height: .3rem;
-  margin-top: .35rem;
-  border-radius: 9999px;
-  background-color: var(--brand);
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
