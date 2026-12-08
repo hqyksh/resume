@@ -174,10 +174,10 @@ export const ClientSearch = ({lang, dict}: {lang: string; dict: any}) => {
     } else {
       fetchBooks(currentPage);
     }
-    
-    // 组件卸载时取消请求
-    return () => abortRef.current?.abort();
   }, [currentPage, inputValue, handleSearch, fetchBooks, page]);
+
+  // 仅在组件卸载时取消在途请求，避免 URL 参数更新导致的 effect 重跑误取消搜索请求
+  useEffect(() => () => abortRef.current?.abort(), []);
 
   return (
     <div className='mt-8 text-foreground'>
