@@ -158,10 +158,6 @@
 				"name": "IETester"
 			},
 			{
-				"icon": "/icons/empty.svg",
-				"name": "fixPng"
-			},
-			{
 				"icon": "/icons/LogosNginx.svg",
 				"name": "Nginx"
 			},

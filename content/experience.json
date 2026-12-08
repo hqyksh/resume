@@ -174,10 +174,6 @@
       {
         "icon": "/icons/IETester.jpeg",
         "name": "IETester"
-      },
-      {
-        "icon": "/icons/empty.svg",
-        "name": "fixPng"
       }
       ],
       "task": "",

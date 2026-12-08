@@ -17,7 +17,7 @@ const ProjectCards: React.FC<any> = ({ value, num, dict }) => {
       className="md:w-1/2 xl:w-1/3 px-2 mb-4"
       delay={Math.min(num * 0.05, 0.3)}
     >
-      <Card className="w-full h-full flex flex-col border border-border bg-card shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
+      <Card className="group w-full h-full flex flex-col border border-border bg-card shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
         <CardHeader className="pb-2">
           <CardTitle className="text-lg font-semibold leading-7 text-card-foreground break-all">
             <LocaleLink href={`/blog/${value.id}`} target="_blank"><span dangerouslySetInnerHTML={{ __html: value.post_title }}></span></LocaleLink>
@@ -35,7 +35,7 @@ const ProjectCards: React.FC<any> = ({ value, num, dict }) => {
                 variant: "secondary", 
                 size: "sm" 
               }),
-              "w-fit rounded-full transition-all group"
+              "w-fit rounded-full transition-all"
             )}
           >
             { dict?.buttons.detail }

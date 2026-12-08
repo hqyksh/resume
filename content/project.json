@@ -724,10 +724,6 @@
 			{
 				"icon": "/icons/IETester.jpeg",
 				"name": "IETester"
-			},
-			{
-				"icon": "/icons/empty.svg",
-				"name": "fixPng"
 			}
 		],
 		"linkId": "sobey"
@@ -753,10 +749,6 @@
 			{
 				"icon": "/icons/IETester.jpeg",
 				"name": "IETester"
-			},
-			{
-				"icon": "/icons/empty.svg",
-				"name": "fixPng"
 			}
 		]
 	}
