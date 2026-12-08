@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
-import { PenSquare } from 'lucide-react';
+import { PenSquare, X } from 'lucide-react';
 import DOMPurify from 'dompurify';
 import ProjectCards from "@/components/ProjectsCard";
 import { createClient } from "@/lib/supabase/client";
@@ -33,6 +33,7 @@ export const ClientSearch = ({lang, dict}: {lang: string; dict: any}) => {
   const [currentPage, setCurrentPage] = useState(page);
   const [totalPages, setTotalPages] = useState(20);
   const [inputValue, setInputValue] = useState('');
+  const [inputFocused, setInputFocused] = useState(false);
   const [writeOpen, setWriteOpen] = useState(false);
   const itemsPerPage = 15;
   // 用于取消上一次 fetch 请求
@@ -126,6 +127,14 @@ export const ClientSearch = ({lang, dict}: {lang: string; dict: any}) => {
     }
   };
 
+  // 清空搜索词并刷新为默认文章列表
+  const handleClear = () => {
+    setInputValue('');
+    setCurrentPage(1);
+    router.push(`/${lang}/blog`);
+    fetchBooks(1);
+  };
+
   const handlePageChange = useCallback((newPage: number) => {
     if (newPage < 1 || newPage > totalPages) return;
     setCurrentPage(newPage);
@@ -173,8 +182,30 @@ export const ClientSearch = ({lang, dict}: {lang: string; dict: any}) => {
   return (
     <div className='mt-8 text-foreground'>
       <div className="flex justify-end w-full gap-2 mb-8">
-        <Input type="text" placeholder="Search..." value={inputValue} onKeyDown={handleKeyDown} className="w-[280px] rounded-full focus-visible:ring-brand" onChange={handleInputChange} />
-        <Button type="submit" variant="outline" className="cursor-pointer rounded-full" onClick={() => handleSearch(1)}>
+        <div className="relative">
+          <Input
+            type="text"
+            placeholder="Search..."
+            value={inputValue}
+            onKeyDown={handleKeyDown}
+            onChange={handleInputChange}
+            onFocus={() => setInputFocused(true)}
+            onBlur={() => setInputFocused(false)}
+            className="w-[280px] rounded-full pr-9 focus-visible:border-transparent focus-visible:ring-brand"
+          />
+          {inputFocused && inputValue && (
+            <button
+              type="button"
+              aria-label={dict?.buttons.clear ?? 'Clear'}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={handleClear}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <X size={16} />
+            </button>
+          )}
+        </div>
+        <Button type="submit" variant="outline" className="cursor-pointer rounded-full focus-visible:border-transparent focus-visible:ring-brand" onClick={() => handleSearch(1)}>
           {dict?.buttons.search}
         </Button>
         <Button className="cursor-pointer gap-1.5 rounded-full bg-brand text-brand-foreground hover:opacity-90" onClick={() => setWriteOpen(true)}>

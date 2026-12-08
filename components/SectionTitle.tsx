@@ -14,7 +14,7 @@ export default function SectionTitle({ preTitle, title, subTitle }: {
       ) : null}
       <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h2>
       {subTitle ? (
-        <p className="max-w-[60ch] text-sm leading-6 text-muted-foreground sm:text-base">{subTitle}</p>
+        <p className="text-sm leading-6 text-muted-foreground sm:text-base">{subTitle}</p>
       ) : null}
     </div>
   )
