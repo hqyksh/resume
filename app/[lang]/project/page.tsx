@@ -10,11 +10,20 @@ import Image from 'next/image';
 import { Card, CardContent } from "@/components/ui/card";
 import { Globe, Github } from "lucide-react";
 import { getDictionary } from '@/dictionaries';
+import { buildPageMetadata, normalizeLocale } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Projects | Evan Zhou",
-  description: 'Selected projects by Evan Zhou, from low-code platforms to full-stack web apps.'
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  return buildPageMetadata({
+    lang: normalizeLocale(lang),
+    path: "/project",
+    page: "project",
+  });
+}
 
 // 通过 linkId 或 url(/experience/N) 在 experience.json 中查找对应公司的 logo
 function getCompanyImage(item: { linkId?: string; url?: string }): string | null {
@@ -73,7 +82,7 @@ const ProjectPage = async ({
             >
               <Card
                 id={item.linkId}
-                className="overflow-hidden h-full flex flex-col gap-0 py-0 scroll-mt-24 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+                className="overflow-hidden h-full flex flex-col gap-0 py-0 border-none scroll-mt-24 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
               >
                 {/* 图片展示区 - 首要展示 */}
                 {heroImages.length > 0 ? (

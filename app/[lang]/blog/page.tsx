@@ -4,11 +4,20 @@ import Heading from "@/components/Heading";
 import { ClientSearch } from "./client-search";
 import { Metadata } from "next";
 import { getDictionary } from "@/dictionaries";
+import { buildPageMetadata, normalizeLocale } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog | Evan Zhou",
-  description: 'Notes on front-end engineering, Node.js and building products.'
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  return buildPageMetadata({
+    lang: normalizeLocale(lang),
+    path: "/blog",
+    page: "blog",
+  });
+}
 
 const BlogPage = async ({
   params

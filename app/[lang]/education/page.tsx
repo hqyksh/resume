@@ -5,11 +5,20 @@ import Heading from "@/components/Heading";
 import { Metadata } from "next";
 import { getDictionary } from '@/dictionaries/index';
 import { SchoolImage } from "./schoolImage";
+import { buildPageMetadata, normalizeLocale } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Education | Evan Zhou",
-  description: 'Education background and certificates of Evan Zhou.'
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  return buildPageMetadata({
+    lang: normalizeLocale(lang),
+    path: "/education",
+    page: "education",
+  });
+}
 
 const EducationPage = async ({
   params

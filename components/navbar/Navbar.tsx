@@ -40,7 +40,7 @@ const Navbar = ({dict}: {dict: Dictionary}) => {
           Evan Zhou
         </LocaleLink>
         
-        <div className="hidden lg:block lg:w-auto" id="navbar">
+        <div className="hidden md:block lg:w-auto" id="navbar">
           <ul className="flex p-4 lg:p-0 lg:flex-row mt-0">
             {navLinks.map((link, index) => (
               <li key={index}>
@@ -51,8 +51,8 @@ const Navbar = ({dict}: {dict: Dictionary}) => {
         </div>
         <div className="flex items-center justify-end">
             <div className="pr-1 cursor-pointer"><ModeToggle /></div>
-            <div className="pr-1 hidden lg:block"><Language /></div>
-            <div className="mobile-menu lg:hidden hover:bg-gray-200 dark:hover:bg-gray-800 w-10 h-10 rounded-md flex items-center justify-center">
+            <div className="pr-1 hidden md:block"><Language /></div>
+            <div className="mobile-menu md:hidden hover:bg-gray-200 dark:hover:bg-gray-800 w-10 h-10 rounded-md flex items-center justify-center">
               {!navbarOpen ? (
                 <button
                   onClick={() => setNavbarOpen(true)}

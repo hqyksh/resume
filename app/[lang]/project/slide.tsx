@@ -90,7 +90,7 @@ export default function Slide({images} : {images: string[]}) {
                 <Image
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-contain object-center cursor-zoom-in"
+                  className="object-cover object-center cursor-zoom-in"
                   src={item}
                   alt={`project-image-${index}`}
                   onClick={() => handleImgClick(item)}

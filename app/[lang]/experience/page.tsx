@@ -6,11 +6,20 @@ import { Metadata } from "next";
 import LocaleLink from '@/components/LocaleLink';
 import { getDictionary } from '@/dictionaries';
 import experienceList from '@/content/experience.json';
+import { buildPageMetadata, normalizeLocale } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Experience | Evan Zhou",
-  description: 'Professional experience of Evan Zhou across internet companies.'
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  return buildPageMetadata({
+    lang: normalizeLocale(lang),
+    path: "/experience",
+    page: "experience",
+  });
+}
 
 const ExperiencePage = async ({
   params
@@ -36,7 +45,7 @@ const ExperiencePage = async ({
       {
         experienceList.map((item, index) => {
            return <LocaleLink key={index} href={`/experience/${item.id}?modal=true`}>
-            <div className="card bg-card text-card-foreground border shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md h-[405px] mb-4 md:mb-0">
+            <div className="card bg-card text-card-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md h-[405px] mb-4 md:mb-0">
               <figure className="relative h-[250px]">
                 <Image
                   fill

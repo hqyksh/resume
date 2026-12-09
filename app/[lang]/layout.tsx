@@ -7,6 +7,12 @@ import { ThemeProvider } from "next-themes"
 import { getDictionary } from "@/dictionaries";
 import ProgressBarProvider from "@/components/ProgressBarProvider";
 import { Analytics } from "@vercel/analytics/next"
+import {
+  buildSiteJsonLd,
+  buildSiteMetadata,
+  normalizeLocale,
+  stringifyJsonLd,
+} from "@/lib/seo";
 import "../globals.css";
 
 
@@ -27,10 +33,14 @@ const playfair = Playfair_Display({
   weight: ["400", "500", "600"],
 });
 
-export const metadata: Metadata = {
-  title: "Evan Zhou — Full-stack Engineer",
-  description: "Full-stack engineer working with React, Next.js and Node.js. Projects, writing and experience.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  return buildSiteMetadata(normalizeLocale(lang));
+}
 
 export default async function RootLayout({
   children,
@@ -43,12 +53,17 @@ export default async function RootLayout({
 }) {
   const { lang } = await params as { lang: 'en' | 'zh' };
   const dict = await getDictionary(lang as 'en' | 'zh');
+  const jsonLd = buildSiteJsonLd(normalizeLocale(lang));
 
   return (
     <html lang={lang} suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: stringifyJsonLd(jsonLd) }}
+        />
         <ThemeProvider 
           attribute="class"
           defaultTheme="light" 

@@ -7,6 +7,7 @@ import rehypeHighlight from 'rehype-highlight';
 import DOMPurify from 'dompurify';
 import { createClient } from '@/lib/supabase/client';
 import { parsePostDate } from '@/lib/utils';
+import { SITE_NAME } from '@/lib/seo';
 
 type Post = {
   id: number;
@@ -47,7 +48,7 @@ const BlogDetailClient = ({ id, lang }: { id: string; lang: string }) => {
         } else {
           setPost(data as Post);
           setStatus('ready');
-          document.title = data.post_title;
+          document.title = `${data.post_title} | ${SITE_NAME}`;
         }
       });
 

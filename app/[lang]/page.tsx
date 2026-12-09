@@ -5,11 +5,20 @@ import RecentProject from '@/components/hello/recentProject';
 import BlogList from '@/components/hello/blogList';
 import { Metadata } from 'next';
 import { getDictionary } from "@/dictionaries";
+import { buildPageMetadata, normalizeLocale } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Evan Zhou's portfolio page",
-  description: 'This is a portfolio page about Evan Zhou, contain experience blog project etc.'
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  return buildPageMetadata({
+    lang: normalizeLocale(lang),
+    path: "/",
+    page: "home",
+  });
+}
 
 export default async function Home({params}: {
   params: Promise<{ lang: string }>

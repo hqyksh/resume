@@ -64,12 +64,12 @@ export default function Badges({ list, block, fullContainer, color } : {
 				return (
 					<m.li 
 						key={name}
-						className="relative flex items-center rounded-md border border-border bg-muted/40 px-5 py-0.5 text-sm hover:bg-muted hover:cursor-default"
+						className="relative flex items-center rounded-md border bg-muted/40 px-4 py-1 text-sm hover:bg-muted hover:cursor-default"
 						variants={item} >
 						<Image
 							width={28}
 							height={28}
-							className='w-7 h-7 md:w-8 md:h-8 mx-auto mr-2 no-select'
+							className='w-5 h-5 md:w-8 md:h-8 mx-auto mr-2 no-select'
 							src={icon}
 							alt={name}
 						/>

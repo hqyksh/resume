@@ -1,11 +1,20 @@
 import { Metadata } from "next";
 import Resume from "./resume";
 import { getDictionary } from "@/dictionaries";
+import { buildPageMetadata, normalizeLocale } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "download resume page",
-  description: 'This is a portfolio page about Evan Zhou, contain experience blog project etc.'
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  return buildPageMetadata({
+    lang: normalizeLocale(lang),
+    path: "/resume",
+    page: "resume",
+  });
+}
 
 export default async function ResumePage({
   params

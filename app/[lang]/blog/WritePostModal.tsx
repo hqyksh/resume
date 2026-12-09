@@ -142,7 +142,7 @@ const WritePostModal = ({ open, dict, onClose, onSuccess }: {
               value={content}
               onChange={e => setContent(e.target.value)}
               placeholder={dict.postContentPlaceholder}
-              rows={8}
+              rows={16}
               maxLength={200000}
               className="w-full rounded-md border border-gray-300 dark:border-gray-700 bg-transparent px-3 py-2 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand resize-y min-h-36"
             />
