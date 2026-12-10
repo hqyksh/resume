@@ -74,7 +74,7 @@ const BlogDetailClient = ({ id, lang }: { id: string; lang: string }) => {
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
+    <div className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
       <article className="overflow-hidden rounded-lg text-black min-h-screen dark:bg-transparent dark:text-white">
         <div className="p-6 sm:p-8">
           <h1 className="text-3xl font-bold mb-4">{post.post_title}</h1>

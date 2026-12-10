@@ -41,7 +41,7 @@ export const SchoolImage = () => {
     }, []);
 
     return (
-        <div className="relative w-full overflow-hidden rounded-xl aspect-[16/7] xl:aspect-[16/10]">
+        <div className="relative w-full overflow-hidden rounded-xl aspect-[16/7] xl:aspect-[16/12]">
             {IMAGES.map((src, i) => (
                 <Image
                     key={src}
